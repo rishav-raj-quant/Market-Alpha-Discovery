@@ -19,7 +19,7 @@ A future experiment should record:
 7. Return, volatility, Sharpe, maximum drawdown, turnover and trade statistics calculated from those records.
 8. Code version, random seed and environment information.
 
-The current autonomous trading-bot example uses placeholder random signals and fixed sample performance values. Those values are not experimental results.
+The autonomous trading-bot example now raises NotImplementedError for signal and performance calculations. Its trade method only updates an in-memory position and returns a simulated status; it does not submit broker orders.
 
 ## Next experiment
 
