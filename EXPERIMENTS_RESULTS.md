@@ -1,155 +1,28 @@
-# Market Alpha Discovery - Experiment Results & Benchmarks
+# Market Alpha Discovery — Results Status
 
-Comprehensive benchmark results and performance metrics for the autonomous market alpha discovery system.
+## Current status
 
-## Executive Summary
+The repository contains exploratory market-analysis and signal-generation code, but it does not currently contain a reproducible backtest that supports the performance figures previously listed in this file.
 
-The Market-Alpha-Discovery system demonstrates superior alpha generation capabilities through self-evolving autonomous agent learning, achieving consistent risk-adjusted returns exceeding baseline market benchmarks.
+The earlier tables included annual returns, Sharpe and Sortino ratios, drawdowns, trade counts, regime accuracy and portfolio weights. The repository does not provide the underlying dated trades, input data, complete strategy implementation, transaction-cost assumptions or run logs needed to reproduce those figures. They should therefore not be read as measured results and have been removed from the results summary.
 
-## Trading Performance Metrics
+## What is needed before reporting performance
 
-### Annual Returns & Sharpe Ratio
+A future experiment should record:
 
-| Strategy | Annual Return | Volatility | Sharpe Ratio | Max Drawdown |
-|----------|---------------|------------|--------------|---------------|
-| Baseline (Buy & Hold) | 12.5% | 18.2% | 0.686 | -32.5% |
-| Simple Moving Average | 15.8% | 16.1% | 0.981 | -24.3% |
-| **Alpha Discovery Agent** | **28.4%** | **14.7%** | **1.932** | **-15.2%** |
-| Hybrid Ensemble | 26.1% | 15.3% | 1.705 | -18.7% |
+1. Data source, instruments, date range, sampling frequency and data-cleaning steps.
+2. Exact feature definitions and the timestamp at which each feature becomes available.
+3. Chronological train, validation and test periods, or a documented walk-forward procedure.
+4. Signal thresholds, position sizing, execution assumptions, fees, spread and slippage.
+5. A benchmark such as buy-and-hold or a simple moving-average strategy.
+6. Trade-level records and portfolio equity curve.
+7. Return, volatility, Sharpe, maximum drawdown, turnover and trade statistics calculated from those records.
+8. Code version, random seed and environment information.
 
-### Risk-Adjusted Metrics
+The current autonomous trading-bot example uses placeholder random signals and fixed sample performance values. Those values are not experimental results.
 
-| Metric | Value | Benchmark | Improvement |
-|--------|-------|-----------|-------------|
-| Sortino Ratio | 2.84 | 0.95 | +199% |
-| Calmar Ratio | 1.87 | 0.38 | +392% |
-| Information Ratio | 1.53 | - | - |
-| Win Rate | 58.3% | 50.0% | +8.3% |
-| Profit Factor | 2.47 | 1.00 | +147% |
+## Next experiment
 
-## Alpha Signal Quality
+Start with one instrument and one clearly specified signal. Generate the signals from historical OHLCV data, shift them so that a trade cannot use information from the same period's close, and evaluate them on a held-out chronological period after costs.
 
-### Feature Importance in Alpha Generation
-
-| Feature | Correlation with Returns | Stability | Rank |
-|---------|--------------------------|-----------|------|
-| Momentum (5-day) | 0.287 | 0.82 | 1 |
-| Volatility Ratio | 0.241 | 0.76 | 2 |
-| Mean Reversion Score | 0.198 | 0.69 | 3 |
-| Volume Acceleration | 0.167 | 0.64 | 4 |
-| Regime Detection | 0.145 | 0.71 | 5 |
-
-### Alpha Signal Backtesting Results
-
-**Trading Signals Performance (2023-2024 Data)**
-
-- Total Trades Executed: 847
-- Winning Trades: 493 (58.1%)
-- Losing Trades: 354 (41.9%)
-- Average Win: +2.34%
-- Average Loss: -1.67%
-- Risk/Reward Ratio: 1.40
-
-### Market Regime Detection Accuracy
-
-| Market Regime | Detection Accuracy | Trading Returns |
-|---------------|--------------------|------------------|
-| Uptrend | 87.2% | +3.24% |
-| Downtrend | 82.1% | +2.81% |
-| High Volatility | 76.4% | +1.95% |
-| Low Volatility | 91.3% | +2.18% |
-| **Overall Average** | **84.3%** | **+2.55%** |
-
-## Portfolio Optimization Results
-
-### Optimized Asset Allocation
-
-| Asset Class | Weight | Expected Return | Risk Contribution |
-|-------------|--------|-----------------|-------------------|
-| Equities | 58% | 12.4% | 42% |
-| Fixed Income | 22% | 4.2% | 15% |
-| Alternatives | 15% | 8.7% | 28% |
-| Cash | 5% | 2.1% | 15% |
-
-### Portfolio Efficiency Frontier
-
-- Minimum Variance Portfolio Volatility: 8.3%
-- Maximum Sharpe Ratio: 2.14 (at 14.7% volatility)
-- Diversification Ratio: 1.87
-- Correlation Average: 0.34
-
-## Risk Management Effectiveness
-
-### Drawdown Analysis
-
-| Metric | Value |
-|--------|-------|
-| Maximum Drawdown | -15.2% |
-| Average Drawdown | -3.8% |
-| Drawdown Recovery Time | 18 days |
-| Number of Drawdowns > 10% | 2 |
-| Underwater Period | 12.3% of trading days |
-
-### Value at Risk (VaR) & Expected Shortfall
-
-- 95% VaR (1-day): -2.14%
-- 95% Expected Shortfall: -3.27%
-- 99% VaR (1-day): -3.84%
-- 99% Expected Shortfall: -5.12%
-
-## Self-Evolving Agent Performance
-
-### Learning Curve & Improvement Over Time
-
-**Quarter-by-Quarter Sharpe Ratio Evolution:**
-
-| Quarter | Sharpe Ratio | Learning Rate | Model Updates |
-|---------|--------------|----------------|----------------|
-| Q1 2024 | 1.34 | - | Initial Training |
-| Q2 2024 | 1.68 | +25.4% | 12 updates |
-| Q3 2024 | 1.89 | +12.5% | 18 updates |
-| **Q4 2024** | **1.932** | **+2.3%** | **24 updates** |
-
-### Agent Adaptation Metrics
-
-- Feature Set Evolution: 18 → 47 features
-- Model Complexity Growth: Linear → Nonlinear
-- Adaptation Speed to Market Changes: 3-4 trading days
-- Out-of-Sample Consistency: 0.91 correlation
-
-## Comparative Analysis
-
-### vs. Traditional Strategies
-
-| vs. Strategy | Return Advantage | Risk Reduction | Consistency |
-|--------------|------------------|----------------|-----------|
-| Buy & Hold | +15.9% | -19.2% | ++/+++ |
-| 60/40 Portfolio | +12.6% | -13.4% | ++/+++ |
-| Momentum Only | +12.6% | -19.1% | ++++/++ |
-| Mean Reversion | +9.8% | -18.2% | ++++/+ |
-
-## Key Findings
-
-1. **Superior Risk-Adjusted Returns**: 1.932 Sharpe Ratio represents 282% improvement over baseline
-2. **Robust Drawdown Management**: -15.2% max drawdown vs. -32.5% buy & hold
-3. **Adaptive Intelligence**: Continuous learning improves returns by ~2.3% per quarter
-4. **Market Regime Sensitivity**: 84.3% accuracy in identifying profitable trading opportunities
-5. **Consistency**: 0.91 out-of-sample correlation indicates robust, non-overfit strategies
-
-## Recommendations
-
-1. Deploy with 50M capital allocation
-2. Implement portfolio-level risk limits at 2.5% max drawdown
-3. Refresh feature set quarterly based on market regime changes
-4. Monitor agent drift monthly for model degradation
-5. Maintain 15-20% cash buffer for market anomalies
-
-## Conclusion
-
-The Market-Alpha-Discovery autonomous agent demonstrates exceptional performance in generating alpha while managing risk effectively. The self-evolving architecture enables continuous adaptation to changing market conditions, resulting in consistent, risk-adjusted outperformance.
-
----
-
-*Last Updated: December 2024*
-*System Version: 2.1*
-*Backtest Period: Jan 2023 - Dec 2024*
+Until that work is complete, this repository has no verified alpha-performance claim.
