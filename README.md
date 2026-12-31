@@ -14,7 +14,7 @@ The repository is a research prototype. It is not a live trading system, and the
 
 ## Current limitations
 
-Some parts are intentionally incomplete. In particular, the trading-bot signal methods return random placeholder values, and its performance method returns fixed example numbers. The current example does not connect to a broker or execute live orders.
+Some parts are intentionally incomplete. The trading-bot signal methods and performance calculation now raise NotImplementedError until real calculations and a dated trade ledger are added. Its order method only updates an in-memory position and returns a simulated status. The current example does not connect to a broker or execute live orders.
 
 The signal research also needs stronger safeguards before any result can be interpreted: align features with future returns correctly, avoid look-ahead leakage, use chronological or walk-forward splits, include fees and slippage, and compare against simple baselines.
 
